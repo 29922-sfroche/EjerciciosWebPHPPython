@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Clases POO: Figuras Geométricas</title>
+    <style>
+      body {
+        font-family: 'Courier New', Monospace;
+        margin: 30px;
+      }
+      /* Asegura que la salida del objeto use una fuente de ancho fijo */
+      pre {
+        font-family: "Courier New", monospace;
+        white-space: pre;
+        background-color: #f7f7f7;
+        padding: 10px;
+        border: 1px solid #eee;
+      }
+      .figure-output {
+        margin-bottom: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Clases POO en Python</h1>
+
+      {% for resultado in resultados %}
+      <div class="figure-output">
+        <pre>
+        figura Object
+        (
+            [lado1:figura:private] => {{ resultado.lados[0] }}
+            [lado2:figura:private] => {{ resultado.lados[1] if resultado.lados|length > 1 else '' }}
+            [lado3:figura:private] => {{ resultado.lados[2] if resultado.lados|length > 2 else '' }}
+            [tipo:figura:private] => {{ resultado.tipo }}
+            [a:figura:private] => 
+            [p:figura:private] => 
+        )
+            </pre
+        >
+
+        <p>
+          El area de la figura es: {{ "%.2f"|format(resultado.area) }} y el
+          perímetro: {{ resultado.perimetro | int }}
+        </p>
+
+        {% if loop.index == 1 %}
+        <br /><br />
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </body>
+</html>

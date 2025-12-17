@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>LABORATORIO</title>
+    <style type="text/css">
+        #background{position:absolute; width:99%; height:130%; z-index:-1;}
+        #fixed {position:absolute; top: 0px; left: 0px;}
+    </style>
+</head>
+
+<body>
+    <div>
+        <img id="background" src="../Imagenes/fondo.jpg"/> 
+    </div>
+
+    <div id="fixed">
+        <br><br><br>
+
+        <div style="padding-left:510px;">
+            <img src="../Imagenes/selloespe.jpg" alt="ESPE" height="100">
+        </div>
+
+        <div style="padding-left:395px;">
+            <h2>
+                <p style="text-align: center; color:#165014;">DEPARTAMENTO DE CIENCIAS DE LA COMPUTACIÓN</p>
+                <p style="text-align: center; color:#165014;">INGENIERÍA EN SISTEMAS E INFORMÁTICA</p>
+            </h2>
+            <h3>
+                <p style="text-align: center; color:#165014;">APLICACION DE TECNOLOGIAS WEB</p>
+            </h3>
+        </div>
+
+        <div style="padding-left:100px;">
+            <h4><p style="color:#1f1450;">NRC: 29071</p></h4>
+        </div>
+
+        <div style="padding-left:250px;">
+            <br><br><br>
+            <h2><p style="text-align:center"> Triángulo de Pascal </p></h2>
+        </div>
+
+        <center>
+        <form action="pascal.php" method="POST">
+            <p><b>Ingrese un número (1 a 10):</b></p>
+
+            <input type="number" 
+                   name="num" 
+                   required 
+                   min="1" 
+                   max="10" 
+                   step="1"
+                   title="Ingrese un número entre 1 y 10">
+
+            <br><br>
+            <input type="submit" value="Generar Triángulo"> 
+            <br><br>
+				<center>
+				<a href="../index.html">Regresar</a>
+				</center>
+				
+        </form>
+        </center>        
+    </div>
+    			
+</body>
+</html>

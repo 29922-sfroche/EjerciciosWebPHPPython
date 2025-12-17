@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8">
+		<title>LABORATORIO</title>
+		<style type="text/css">
+			#background{position:absolute; width:99%; height:130%;}
+			#fixed {position:absolute; top: 0px; left: 0px;}
+		</style>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+	</head>
+	<body>
+		<div>
+			<img id="background" src="../Imagenes/fondo.jpg"/> 
+		</div>
+		<div id="fixed">
+			</br></br></br>
+			<div style="padding-left:510px;">
+				<img src="../Imagenes/selloespe.jpg" alt="ESPE" height="100" >
+			</div>
+			<div style="padding-left:395px;">
+				<h2>
+					<p style="text-align: center" style="color:#165014" ;>DEPARTAMENTO DE CIENCIAS DE LA COMPUTACIÓN</p>
+					<p style="text-align: center" style="color:#165014" ;>INGENIERÍA EN SISTEMAS E INFORMÁTICA</p>
+				</h2>
+				<h3>
+					<p style="text-align: center" style="color:#165014" ;>APLICACION DE TECNOLOGIAS WEB</p>
+				</h3>
+			</div>
+			<div style="padding-left:100px;">
+				<h4><p style="color:#1f1450";>NRC: 29074</p></h4>
+				<!-- <h4><p style="color:#1f1450";>GRUPO Nro:  </p></h4> -->
+			</div>
+			
+			<div style="padding-left:250px;">
+				</br></br></br>
+				<h2><p style="text-align: center"> Ejercicio </p></h2>
+			</div>
+			
+			<div>
+				<center>
+				<form action="cedula.php" method="POST" >
+				<p style="text-align: center">Validación de Cédula</p>
+				<b>Cédula: </b><input type="text" name="cedula" class="input-number" maxlength="10" value="" required>
+				<input type="submit" name="accion" value="Verificar">
+				</form>
+				</center>
+				
+			</div>
+			<div>
+				<br><br>
+				<center>
+				<a href="../index.html">Regresar</a>
+				</center>
+				
+			</div>						
+		</div> 		
+	</body>
+
+
+
+
+</html>

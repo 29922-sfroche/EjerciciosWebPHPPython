@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TAREA 03 – MENÚ DE PAÍSES</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .hoja {
+            width: 80%;
+            margin: 40px auto;
+            padding: 40px 60px;
+            border: 1px solid #ccc;
+        }
+
+        /* ENCABEZADO INSTITUCIONAL */
+        .encabezado {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .encabezado h1 {
+            color: #0b6623;
+            font-size: 22px;
+            margin: 5px 0;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .encabezado h2 {
+            font-size: 18px;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+
+        .encabezado h3 {
+            font-size: 16px;
+            margin: 10px 0;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* DATOS DEL ESTUDIANTE */
+        .datos {
+            text-align: center;
+            margin: 25px 0;
+            font-size: 15px;
+        }
+
+        .datos p {
+            margin: 5px 0;
+            font-weight: bold;
+        }
+
+        /* TÍTULO TAREA */
+        .titulo-tarea {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 30px 0 20px 0;
+            text-transform: uppercase;
+        }
+
+        /* LISTA DE PAÍSES */
+        .lista {
+            font-size: 16px;
+            margin-left: 60px;
+        }
+
+        .lista li {
+            margin: 10px 0;
+        }
+
+        .lista a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+
+        .lista a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="hoja">
+
+    <div class="encabezado">
+        <h1>Universidad de las Fuerzas Armadas – ESPE</h1>
+        <h2>Departamento de Ciencias de la Computación</h2>
+        <h2>Ingeniería en Tecnologías</h2>
+        <h3>Aplicaciones de Tecnologías Web – PHP Básico</h3>
+    </div>
+
+    <div class="datos">
+        <p>Integrantes: <strong>CARRIEL PAMELA </strong>, <strong>TAPIA JOSUE</strong></p>
+        <p>NRC: <strong>29922</strong></p>
+        <p>Fecha: <strong>04/12/2025</strong></p>
+    </div>
+
+    <div class="titulo-tarea">
+        TAREA 03
+    </div>
+
+    <ol class="lista">
+        {% for pais in paises %}
+        <li>
+            <a href="{{ pais.url_path }}">
+                {{ pais.nombre | upper }}
+            </a>
+        </li>
+        {% endfor %}
+    </ol>
+
+</div>
+
+</body>
+</html>

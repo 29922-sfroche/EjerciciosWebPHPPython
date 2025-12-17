@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ pais_data.nombre }}</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+        background-color: #f4f4f4;
+      }
+
+      .container {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 2px solid black;
+        padding: 10px;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      .pais {
+        background-color: #f4a259;
+        font-size: 28px;
+      }
+
+      .provincia {
+        background-color: #f4a259;
+        font-size: 18px;
+      }
+
+      .ciudad {
+        background-color: #d9f7f3;
+      }
+
+      .vacio {
+        background-color: #e8eaf6;
+      }
+
+      .volver {
+        display: inline-block;
+        margin-top: 20px;
+        color: blue;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>{{ pais_data.nombre }}</h1>
+
+      <div class="data-array">
+        <p><strong>Estructura de Datos (Array)</strong></p>
+        <pre>
+{
+    'nombre': '{{ pais_data.nombre }}',
+    'capital': '{{ pais_data.capital }}',
+    'provincias': [
+{% for provincia in pais_data.provincias %}
+        {'{{ provincia.nombre }}' -> Array ({{ provincia.ciudades | length }})}
+            [0] -> {{ provincia.ciudades[0] if provincia.ciudades else '' }}
+            [1] -> {{ provincia.ciudades[1] if provincia.ciudades|length > 1 else '' }}
+            [2] -> {{ provincia.ciudades[2] if provincia.ciudades|length > 2 else '' }}
+{% endfor %}
+    ]
+}
+
+NÚMERO DE PROVINCIAS: {{ pais_data.provincias | length }}
+            </pre
+        >
+      </div>
+
+      <h2 style="margin-top: 30px">Detalle de Regiones y Ciudades</h2>
+      <table>
+        <!-- NOMBRE DEL PAÍS -->
+        <tr>
+          <th class="pais" colspan="{{ pais_data.provincias | length }}">
+            {{ pais_data.nombre | upper }}
+          </th>
+        </tr>
+
+        <!-- PROVINCIAS -->
+        <tr>
+          {% for provincia in pais_data.provincias %}
+          <th class="provincia">{{ provincia.nombre }}</th>
+          {% endfor %}
+        </tr>
+
+        <!-- CIUDADES -->
+        {% set ns = namespace(max=0) %} {% for provincia in pais_data.provincias
+        %} {% if provincia.ciudades | length > ns.max %} {% set ns.max =
+        provincia.ciudades | length %} {% endif %} {% endfor %} {% for i in
+        range(ns.max) %}
+        <tr>
+          {% for provincia in pais_data.provincias %} {% if provincia.ciudades |
+          length > i %}
+          <td class="ciudad">{{ provincia.ciudades[i] }}</td>
+          {% else %}
+          <td class="vacio"></td>
+          {% endif %} {% endfor %}
+        </tr>
+        {% endfor %}
+      </table>
+
+      <a class="volver" href="/Tarea03_PaisesPOO/app.py/">← Volver al menú</a>
+    </div>
+  </body>
+</html>

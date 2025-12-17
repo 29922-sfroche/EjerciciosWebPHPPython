@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+	      rel="stylesheet"
+	      integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD"
+	      crossorigin="anonymous">
+
+	<title>Calcular Factorial</title>
+</head>
+<body class="bg-light">
+
+<br><br>
+
+<section class="container">
+
+	<div class="row justify-content-center">
+		<div class="col-md-6">
+
+			<div class="card shadow-sm">
+				<div class="card-body">
+
+					<h3 class="text-center mb-4">
+						Calcular Factorial
+					</h3>
+
+					<form class="form-group" action="calcular.php" method="post">
+
+						<label for="ingresoNumero" class="form-label">
+							Ingrese un número
+						</label>
+
+						<input type="number"
+						       class="form-control"
+						       name="ingresoNumero"
+						       id="ingresoNumero"
+						       value="0"
+						       min="0"
+						       max="10"
+						       step="1"
+						       required />
+
+						<div class="d-grid gap-2 mt-4">
+							<button type="submit" class="btn btn-primary">
+								Calcular
+							</button>
+
+						
+						</div>
+
+					</form>
+
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+</section>
+
+
+</body>
+</html>
