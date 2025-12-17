@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Figuras Geométricas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .contenedor {
+            width: 420px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+
+        h1 {
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 8px;
+            font-size: 14px;
+            background-color: #e0e0e0;
+            border: 1px solid #999;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #d5d5d5;
+        }
+
+        .pie {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <h1>Figuras Geométricas</h1>
+
+    <form name="figuras" method="POST" action="">
+
+        <label for="tipo">Tipo de figura</label>
+        <select name="tipo" onchange="habilitar(document.figuras);">
+            <option value="cuadrado"   {% if tipo_seleccionado == 'cuadrado' %}selected{% endif %}>Cuadrado</option>
+            <option value="rectangulo" {% if tipo_seleccionado == 'rectangulo' %}selected{% endif %}>Rectángulo</option>
+            <option value="triangulo"  {% if tipo_seleccionado == 'triangulo' %}selected{% endif %}>Triángulo</option>
+            <option value="rombo"      {% if tipo_seleccionado == 'rombo' %}selected{% endif %}>Rombo</option>
+            <option value="pentagono"  {% if tipo_seleccionado == 'pentagono' %}selected{% endif %}>Pentágono</option>
+        </select>
+
+        <label id="t1">Lado 1</label>
+        <input type="number" step="any" name="l1" required>
+
+        <label id="t2">Lado 2</label>
+        <input type="number" step="any" name="l2">
+
+        <label id="t3">Lado 3</label>
+        <input type="number" step="any" name="l3">
+
+        <button type="submit" name="calcular">
+            Calcular
+        </button>
+
+        <div class="pie">
+            POO – Figuras
+        </div>
+    </form>
+</div>
+
+<script>
+    function habilitar(FRMform) {
+
+        var input1 = FRMform.l1;
+        var input2 = FRMform.l2;
+        var input3 = FRMform.l3;
+
+        var t1 = document.getElementById("t1");
+        var t2 = document.getElementById("t2");
+        var t3 = document.getElementById("t3");
+
+        var TipoFigura = FRMform.tipo.value;
+
+        if (TipoFigura === "cuadrado") {
+            input1.disabled = false;
+            input2.disabled = true;
+            input3.disabled = true;
+            input2.value = "";
+            input3.value = "";
+            t1.innerHTML = "Lado del cuadrado";
+            t2.innerHTML = "No Acepta";
+            t3.innerHTML = "No Acepta";
+        }
+        else if (TipoFigura === "rectangulo") {
+            input1.disabled = false;
+            input2.disabled = false;
+            input3.disabled = true;
+            input3.value = "";
+            t1.innerHTML = "Base del rectángulo";
+            t2.innerHTML = "Altura del rectángulo";
+            t3.innerHTML = "No Acepta";
+        }
+        else if (TipoFigura === "triangulo") {
+            input1.disabled = false;
+            input2.disabled = false;
+            input3.disabled = false;
+            t1.innerHTML = "Lado A";
+            t2.innerHTML = "Lado B";
+            t3.innerHTML = "Lado C";
+        }
+        else if (TipoFigura === "rombo") {
+            input1.disabled = false;
+            input2.disabled = false;
+            input3.disabled = false;
+            t1.innerHTML = "Triángulo - lado A";
+            t2.innerHTML = "Triángulo - lado B";
+            t3.innerHTML = "Triángulo - lado C";
+        }
+        else if (TipoFigura === "pentagono") {
+            input1.disabled = false;
+            input2.disabled = false;
+            input3.disabled = false;
+            t1.innerHTML = "Lado del cuadrado";
+            t2.innerHTML = "Triángulo - lado B";
+            t3.innerHTML = "Triángulo - lado C";
+        }
+    }
+
+    window.onload = function(){
+        habilitar(document.figuras);
+    };
+</script>
+
+</body>
+</html>
