@@ -4,6 +4,7 @@ import os
 import importlib.util
 import sys
 from flask import Flask, render_template, send_from_directory, request
+from flask import send_from_directory
 
 # =========================
 # CONFIGURACIÓN BASE
@@ -64,12 +65,22 @@ def ejecutar_flask_hijo(ruta_archivo, metodo='GET', datos=None):
             if not subruta.startswith('/'):
                 subruta = '/' + subruta
             
-            # 3. Usar el cliente de prueba para ejecutar la ruta interna del Blueprint
             with app_hija.test_client() as cliente:
                 if metodo == 'POST':
-                    # NOTA: Los datos de request.form se convierten a dict para compatibilidad
-                    # con el cliente de prueba de Flask.
-                    respuesta = cliente.post(subruta, data=datos or {}) 
+                    data = {}
+                    if datos:
+                        data.update(datos)
+
+                    # ✅ reenviar archivos al hijo (multipart/form-data)
+                    for key, f in request.files.items():
+                        if f and f.filename:
+                            try:
+                                f.stream.seek(0)
+                            except Exception:
+                                pass
+                            data[key] = (f.stream, f.filename)
+
+                    respuesta = cliente.post(subruta, data=data, content_type='multipart/form-data')
                 else:
                     respuesta = cliente.get(subruta)
 
@@ -98,7 +109,7 @@ def menu_principal():
 
     if os.path.exists(ruta_templates):
         # Itera sobre los proyectos (subcarpetas dentro de templates/)
-        for nombre in os.listdir(ruta_templates):
+        for nombre in sorted(os.listdir(ruta_templates)):
             ruta_completa = os.path.join(ruta_templates, nombre)
             if os.path.isdir(ruta_completa):
                 archivos = [
@@ -182,6 +193,31 @@ def servir_proyecto(carpeta, archivo):
     else:
         # Sirve archivos estáticos que están dentro de la carpeta (si los hubiera)
         return send_from_directory(path_destino, archivo_base)
+
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))  # carpeta donde está Script_Backend_Py.py
+
+@app.route('/<carpeta>/static/images/<path:filename>')
+def servir_static_hijo(carpeta, filename):
+
+    # 1) Ruta tipo: TAREASPYTHON/POST/static/images
+    ruta1 = os.path.join(BASE_DIR, carpeta, 'static', 'images')
+
+    # 2) Ruta tipo: TAREASPYTHON/templates/POST/static/images
+    ruta2 = os.path.join(ruta_templates, carpeta, 'static', 'images')
+
+    if os.path.isdir(ruta1):
+        archivo1 = os.path.join(ruta1, filename)
+        if os.path.exists(archivo1):
+            return send_from_directory(ruta1, filename)
+
+    if os.path.isdir(ruta2):
+        archivo2 = os.path.join(ruta2, filename)
+        if os.path.exists(archivo2):
+            return send_from_directory(ruta2, filename)
+
+    return "Archivo estático no encontrado en el proyecto", 404
+
 
 # =========================
 # MAIN

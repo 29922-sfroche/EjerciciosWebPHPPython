@@ -1,6 +1,6 @@
 # Tarea03_PaisesPOO/app.py
 
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 # 💥 IMPORTACIONES ABSOLUTAS (Crucial para el lanzador dinámico) 💥
 from routes.argentina import bp_argentina
@@ -23,20 +23,19 @@ app.register_blueprint(bp_usa)
 # 3. Ruta principal (el menú)
 @app.route('/')
 def index():
-    # El lanzador espera la URL con el nombre de la carpeta y el archivo
-    # Basado en tu estructura, la carpeta es 'Tarea03_PaisesPOO'
-    BASE_URL = '/Tarea03_PaisesPOO/app.py'
 
-    # Lista de los 5 países y la URL completa
+    base_url = '/18_Tarea03_PaisesPOO/app.py'
+
     paises = [
-        {'nombre': 'Argentina', 'url_path': f'{BASE_URL}/argentina/'},
-        {'nombre': 'Colombia', 'url_path': f'{BASE_URL}/colombia/'},
-        {'nombre': 'Ecuador', 'url_path': f'{BASE_URL}/ecuador/'},
-        {'nombre': 'México', 'url_path': f'{BASE_URL}/mexico/'},
-        {'nombre': 'USA', 'url_path': f'{BASE_URL}/usa/'},
+        {'nombre': 'Argentina', 'url_path': base_url + '/argentina/'},
+        {'nombre': 'Colombia', 'url_path': base_url + '/colombia/'},
+        {'nombre': 'Ecuador', 'url_path': base_url + '/ecuador/'},
+        {'nombre': 'México', 'url_path': base_url + '/mexico/'},
+        {'nombre': 'USA', 'url_path': base_url + '/usa/'},
     ]
-    
+
     return render_template('menu.html', paises=paises)
+
 
 if __name__ == '__main__':
     app.run(debug=True)

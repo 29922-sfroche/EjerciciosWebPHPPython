@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Herencia POO: Figuras</title>
+    <style>
+        body { 
+            font-family:'Courier New', Monospace;
+            margin: 30px; 
+            line-height: 1.5;
+        }
+        .container { 
+            max-width: 700px; 
+            margin: auto; 
+        }
+        h1 { 
+            border-bottom: 1px solid #ccc; 
+            padding-bottom: 10px; 
+        }
+        .figure-output {
+            margin-bottom: 20px;
+        }
+        /* Separación extra para imitar el <br><br> de PHP */
+        .separator {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Demostración de Herencia POO en Python</h2>
+        
+        {% for resultado in resultados %}
+        <div class="figure-output {% if not loop.first %}separator{% endif %}">
+            
+            <strong>{{ resultado.titulo }}:</strong><br>
+
+            {% for line in resultado.output %}
+                {{ line }}<br>
+            {% endfor %}
+
+        </div>
+        {% endfor %}
+
+        <hr>
+    </div>
+</body>
+</html>

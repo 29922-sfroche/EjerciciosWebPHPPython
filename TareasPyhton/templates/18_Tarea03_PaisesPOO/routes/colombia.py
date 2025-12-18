@@ -1,7 +1,7 @@
 # Tarea03_PaisesPOO/routes/colombia.py
 
 from flask import Blueprint, render_template
-# 💥 IMPORTACIÓN ABSOLUTA 💥
+
 from data.colombia import get_data_colombia
 
 # Definición del Blueprint
